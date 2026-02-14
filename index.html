@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Program Timer Challenge</title>
+
+    <style>
+        body {
+            font-family: sans-serif;
+        }
+
+        h1, h3 {
+            text-align: center;
+        }
+
+        p {
+            text-align: center;
+        }
+
+        .target-timer {
+            justify-content: center;
+            gap: 10px;
+            display: flex;
+            align-items: center;
+        }
+
+        .target-timer #target {
+            width: 50px;
+            height: 30px;
+        }
+
+        button {
+            display: block;
+            margin: 20px auto;
+        }
+    </style>
+
+</head>
+
+<body>
+    <h1>Latih Tingkat Refleks Mu!</h1>
+    <p>Inputkan waktu yang diinginkan dan klik tombol Spacebar untuk memulai timernya!</p>
+    
+    <div class="target-timer">
+        <input type="number" id="target">
+        <p>detik</p>
+    </div>
+
+    <h3 id="timer"></h3>
+    <p>Klik tombol untuk mengulang dari awal</p>
+    <p id="result"></p>
+
+    <button id="refreshBtn" onclick="window.location.reload()">Reset</button>
+
+    <script>
+        let timer = document.getElementById('timer')
+        let resultMassage = document.getElementById('result')
+        let timeTarget = document.getElementById('target')
+        
+        let time = 0;
+        let isRunning = false;
+        let intervalID;
+        
+        document.addEventListener('keydown', function(event) {
+            
+            if (event.key === ' ') {
+                let targetValue = Number(timeTarget.value)
+
+                if (!targetValue || targetValue <= 0) {
+                    resultMassage.textContent = "Inputkan detik targetnya dahulu!"
+                    return
+                }
+                
+                if (!isRunning) {
+                    isRunning = true
+                    time = 0
+                    intervalID = setInterval(function() {
+                        time++
+                        timer.textContent = time
+                    }, 100 )
+                } else {
+                    clearInterval(intervalID)
+                    isRunning = false
+
+                    if(time === targetValue) {
+                        resultMassage.textContent = "Perfect!"
+                    } else {
+                        resultMassage.textContent = "Yah, Kurang pas! Kamu berhenti di detik " + time
+                    }
+                }
+            }
+        })
+    </script>
+</body>
+</html>
